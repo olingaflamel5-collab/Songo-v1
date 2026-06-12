@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER ACADÉMIQUE -->
+    <div class="header-academique">
+        <div class="header-top">
+            <div class="univ-info">
+                <h1>UNIVERSITÉ DE YAOUNDÉ I</h1>
+                <p>Département d'Informatique — Licence 2 </p>
+            </div>
+            <div class="etudiant-info">
+                <p><strong>OLINGA NYAYA FLAMEL</strong></p>
+                <p>Matricule : 24F2850</p>
+            </div>
+        </div>
+        <div class="header-titre">
+            <h2>🌿 SONGO — Version 1</h2>
+            <p class="subtitle">Jeu de semailles Ekang · Deux joueurs,  Un même écran</p>
+        </div>
+    </div>
+    <!-- SÉLECTION MODE -->
+<div id="ecran-mode">
+    <div class="mode-container">
+        <h2>🎮 Choisir le mode de jeu</h2>
+        <div class="mode-boutons">
+            <button class="mode-btn" onclick="demarrerMode('2joueurs')">
+                <span class="mode-icon">👥</span>
+                <span class="mode-titre">2 Joueurs</span>
+                <span class="mode-desc">Deux joueurs, même écran</span>
+            </button>
+            <button class="mode-btn" onclick="demarrerMode('ordi')">
+                <span class="mode-icon">🤖</span>
+                <span class="mode-titre">Contre l'IA</span>
+                <span class="mode-desc">Jouez contre l'ordinateur</span>
+            </button>
+        </div>
+
+        <div id="choix-niveau" style="display:none;">
+            <h3>Choisir le niveau</h3>
+            <div class="niveau-boutons">
+                <button class="niveau-btn facile" onclick="demarrerOrdi('facile')">
+                    🟢 Facile
+                </button>
+                <button class="niveau-btn moyen" onclick="demarrerOrdi('moyen')">
+                    🟡 Moyen
+                </button>
+                <button class="niveau-btn difficile" onclick="demarrerOrdi('difficile')">
+                    🔴 Difficile
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- JEU -->
+    <div id="app">
+    <div id="app" style="display:none;"></div>
+        
+
+    <div id="plateau-wrapper">
+
+    <!-- CREUX NORD -->
+    <div class="capture-zone">
+        <div class="capture-creux">
+            <span class="capture-label">NORD</span>
+            <span class="capture-count" id="cap-nord">0</span>
+            <span class="capture-sub">graines</span>
+        </div>
+    </div>
+
+    <!-- PLATEAU -->
+    <div id="plateau">
+        <p class="label-joueur">⬆ NORD</p>
+        <div class="rangee" id="rangee-nord">
+            <div class="case" id="nord-1" onclick="jouer('nord', 1)"><span class="num">1</span></div>
+            <div class="case" id="nord-2" onclick="jouer('nord', 2)"><span class="num">2</span></div>
+            <div class="case" id="nord-3" onclick="jouer('nord', 3)"><span class="num">3</span></div>
+            <div class="case" id="nord-4" onclick="jouer('nord', 4)"><span class="num">4</span></div>
+            <div class="case" id="nord-5" onclick="jouer('nord', 5)"><span class="num">5</span></div>
+            <div class="case" id="nord-6" onclick="jouer('nord', 6)"><span class="num">6</span></div>
+            <div class="case" id="nord-7" onclick="jouer('nord', 7)"><span class="num">7</span></div>
+        </div>
+
+        <div class="separateur-plateau">
+            <span class="vs-badge">VS</span>
+        </div>
+
+        <p class="label-joueur">⬇ SUD</p>
+        <div class="rangee" id="rangee-sud">
+            <div class="case" id="sud-7" onclick="jouer('sud', 7)"><span class="num">7</span></div>
+            <div class="case" id="sud-6" onclick="jouer('sud', 6)"><span class="num">6</span></div>
+            <div class="case" id="sud-5" onclick="jouer('sud', 5)"><span class="num">5</span></div>
+            <div class="case" id="sud-4" onclick="jouer('sud', 4)"><span class="num">4</span></div>
+            <div class="case" id="sud-3" onclick="jouer('sud', 3)"><span class="num">3</span></div>
+            <div class="case" id="sud-2" onclick="jouer('sud', 2)"><span class="num">2</span></div>
+            <div class="case" id="sud-1" onclick="jouer('sud', 1)"><span class="num">1</span></div>
+        </div>
+    </div>
+
+    <!-- CREUX SUD -->
+    <div class="capture-zone">
+        <div class="capture-creux">
+            <span class="capture-label">SUD</span>
+            <span class="capture-count" id="cap-sud">0</span>
+            <span class="capture-sub">graines</span>
+        </div>
+    </div>
+
+</div>
+        <div id="message">Tour du joueur SUD</div>
+        <button id="btn-restart" onclick="initialiser()">🔄 Nouvelle partie</button>
+        <button id="btn-regles" onclick="afficherRegles()">Règles du jeu</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Version 1 — Deux joueurs sur le même écran &nbsp;|&nbsp; HTML · CSS · JavaScript pur</p>
+        <p>Université de Yaoundé I &nbsp;·&nbsp; Année académique 2025–2026</p>
+    </div>
+    <!-- MODAL RÈGLES -->
+<div id="modal-regles" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center;">
+    <div style="background:#111; border:1px solid rgba(212,175,55,0.3); border-radius:20px; padding:40px; max-width:600px; width:90%; max-height:80vh; overflow-y:auto; position:relative;">
+        <button onclick="fermerRegles()" style="position:absolute; top:15px; right:15px; background:rgba(212,175,55,0.2); border:none; color:#d4af37; font-size:1.2rem; width:35px; height:35px; border-radius:50%; cursor:pointer;">✕</button>
+        <h2 style="color:#d4af37; margin-bottom:20px; font-size:1.4rem;">📖 Règles du Songo</h2>
+        <div style="color:rgba(255,255,255,0.7); line-height:1.8; font-size:0.9rem;">
+            <p><strong style="color:#d4af37;">🎯 But du jeu</strong><br>Capturer au moins 40 graines sur 70.</p><br>
+            <p><strong style="color:#d4af37;">🎲 Mise en place</strong><br>2 rangées de 7 cases. Chaque case contient 5 graines au départ.</p><br>
+            <p><strong style="color:#d4af37;">🔄 Distribution</strong><br>Ramassez toutes les graines d'une case, distribuez-les une à une : droite→gauche dans votre camp, gauche→droite chez l'adversaire.</p><br>
+            <p><strong style="color:#d4af37;">🌾 Récolte</strong><br>Si la dernière graine tombe dans une case adverse avec 1 à 3 graines (total 2-4), vous capturez toutes les graines. La chaîne continue vers les cases précédentes si elles remplissent la même condition.</p><br>
+            <p><strong style="color:#d4af37;">⚠️ Interdits</strong><br>• Impossible de vider complètement le camp adverse<br>• La case n°1 adverse est protégée (sauf chaîne)<br>• La case 7 ne peut pas semer 1 ou 2 graines chez l'adversaire</p><br>
+            <p><strong style="color:#d4af37;">🤝 Solidarité</strong><br>Si le camp adverse est vide, vous devez lui envoyer au moins 7 graines.</p><br>
+            <p><strong style="color:#d4af37;">🏁 Fin de partie</strong><br>• Un joueur atteint 40 graines<br>• Moins de 10 graines sur le plateau<br>• La solidarité est impossible</p>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
